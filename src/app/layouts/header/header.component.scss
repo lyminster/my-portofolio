@@ -1,0 +1,25 @@
+:host { display: block; }
+
+header {
+  background: rgb(var(--canvas) / 0.86);
+  backdrop-filter: blur(14px);
+}
+
+.header-scrolled { @apply border-b border-line; }
+
+.nav-link {
+  @apply relative text-sm font-semibold text-muted transition-colors hover:text-ink;
+  &::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 h-0.5 w-0 bg-cobalt transition-all duration-300;
+  }
+  &:hover::after { @apply w-full; }
+}
+
+.say-hello { @apply rounded-lg border border-cobalt px-4 py-2 text-sm font-bold text-cobalt transition hover:bg-cobalt hover:text-white; }
+.theme-button { @apply grid h-10 w-10 place-items-center rounded-full text-muted transition hover:bg-surface hover:text-ink; }
+.theme-button svg { @apply h-5 w-5 fill-none stroke-current stroke-[1.8]; stroke-linecap: round; stroke-linejoin: round; }
+.menu-button { @apply grid h-10 w-10 place-content-center gap-1.5; }
+.menu-button span { @apply block h-0.5 w-5 rounded-full bg-ink; }
+.mobile-menu { @apply border-t border-line bg-canvas px-5 py-5 shadow-xl; }
+.mobile-menu a { @apply block border-b border-line py-4 text-lg font-bold last:border-none; }

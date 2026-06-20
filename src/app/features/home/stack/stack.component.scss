@@ -1,0 +1,15 @@
+.constellation { @apply grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4; }
+.stack-group { @apply min-h-60 bg-canvas p-7; }
+.stack-item { @apply relative inline-flex items-center gap-3 font-mono text-sm font-semibold; }
+.education-line { @apply mt-10 grid items-center gap-x-5 gap-y-3 rounded-2xl border border-lime/20 bg-lime/10 px-6 py-6 sm:grid-cols-[auto_auto_1fr_auto_auto] sm:px-8; }
+.education-icon { @apply grid h-14 w-14 place-items-center rounded-full border-2 border-lime text-lime; }
+.education-icon svg { @apply h-8 w-8 fill-none stroke-current stroke-2; stroke-linecap: round; stroke-linejoin: round; }
+.education-label { @apply font-mono text-xs font-extrabold uppercase tracking-[0.12em] text-lime; }
+.education-school { @apply text-base font-extrabold tracking-[-0.02em] sm:text-lg; }
+.education-detail { @apply font-semibold text-muted; }
+.education-years { @apply font-mono text-sm font-extrabold text-ink; }
+
+@media (max-width: 639px) {
+  .education-line { @apply grid-cols-[auto_1fr]; }
+  .education-school, .education-detail, .education-years { @apply col-span-2; }
+}

@@ -1,0 +1,12 @@
+.current-chapter { @apply grid items-center gap-7 rounded-[1.75rem] border border-cobalt/20 bg-cobalt/[.055] p-7 sm:p-10 lg:grid-cols-[auto_1fr_.55fr] lg:gap-10; }
+.chapter-icon { @apply grid h-24 w-24 place-items-center rounded-full border-2 border-cobalt text-cobalt; transform: rotate(-4deg); }
+.chapter-icon svg { @apply h-14 w-14 fill-none stroke-current stroke-[1.5]; stroke-linecap: round; stroke-linejoin: round; }
+.tech-focus { @apply border-t border-dashed border-cobalt/40 pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0; }
+.heading-mark { @apply mt-3 h-1 w-48 -rotate-2 rounded-full; }
+.timeline { @apply relative grid gap-14 sm:grid-cols-2 sm:gap-x-16 sm:gap-y-14 lg:grid-cols-4 lg:gap-x-14; }
+.timeline::before { content:''; @apply absolute left-2 top-2 hidden h-px w-[calc(100%-2rem)] border-t border-dashed border-muted/60 lg:block; }
+.timeline-item { @apply relative min-w-0 border-l-2 border-line pl-7 lg:border-l-0 lg:pl-0 lg:pt-11; }
+.timeline-dot { @apply absolute -left-[5px] top-1 h-2.5 w-2.5 rounded-full bg-cobalt ring-4 ring-canvas lg:left-0 lg:top-0; }
+.experience-years { @apply font-mono text-sm font-extrabold tracking-[0.06em] text-cobalt sm:text-base; }
+.experience-company { @apply mt-5 text-base font-extrabold leading-6 tracking-[-0.02em] sm:text-lg; }
+.experience-role { @apply mt-3 text-sm font-semibold leading-6 text-muted; }

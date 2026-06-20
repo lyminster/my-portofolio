@@ -1,0 +1,32 @@
+<section id="stack" class="page-shell section-space">
+  <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <div rgReveal>
+      <h2 class="section-title">Tech playground</h2>
+      <div class="mt-3 h-1 w-52 -rotate-1 rounded-full bg-cobalt" aria-hidden="true"></div>
+    </div>
+    <p rgReveal [rgRevealDelay]="100" class="max-w-md text-sm leading-6 text-muted">A practical toolkit shaped by real products, production incidents, and plenty of shipped code.</p>
+  </div>
+
+  <div class="constellation mt-16">
+    @for (group of groups; track group.label; let groupIndex = $index) {
+      <div rgReveal [rgRevealDelay]="groupIndex * 80" class="stack-group" [attr.data-group]="groupIndex">
+        <p class="mono-label text-cobalt">{{ group.label }}</p>
+        <div class="mt-5 flex flex-wrap gap-x-6 gap-y-5">
+          @for (item of group.items; track item) {
+            <span class="stack-item"><rg-tech-logo [name]="item" />{{ item }}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+
+  <div rgReveal class="education-line">
+    <span class="education-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="m5 18 19-9 19 9-19 9-19-9Z"/><path d="M12 22v11c7 6 17 6 24 0V22M43 18v13"/></svg>
+    </span>
+    <span class="education-label">Education</span>
+    <span class="education-school">Bina Nusantara University</span>
+    <span class="education-detail">Bachelor of Information Systems</span>
+    <span class="education-years">2010–2014</span>
+  </div>
+</section>

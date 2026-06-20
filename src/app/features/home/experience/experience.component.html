@@ -1,0 +1,32 @@
+<section id="experience" class="page-shell section-space">
+  <div rgReveal class="current-chapter">
+    <div class="chapter-icon" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M5 39h38M9 36h30M12 20v16M20 20v16M28 20v16M36 20v16M7 17h34L24 7 7 17Z"/></svg>
+    </div>
+    <div>
+      <p class="mono-label text-cobalt">Current chapter</p>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-[-0.04em] sm:text-4xl">Now — Consolsys Malaysia</h2>
+      <p class="mt-2 font-semibold text-cobalt">Senior Full-Stack Developer · Oct 2024 — Present</p>
+      <p class="mt-5 max-w-xl leading-7 text-muted">Building and supporting banking software across backend, frontend, and delivery infrastructure.</p>
+    </div>
+    <div class="tech-focus">
+      <p class="mono-label text-cobalt">Tech in focus</p>
+      <p class="mt-3 font-mono text-sm font-medium leading-7">C# · Angular · Jenkins · Kubernetes</p>
+    </div>
+  </div>
+
+  <div class="mt-20">
+    <h2 rgReveal class="section-title inline-block">Experience path</h2>
+    <div class="heading-mark bg-lime" aria-hidden="true"></div>
+    <div class="timeline mt-12">
+      @for (experience of experiences; track experience.years) {
+        <article rgReveal [rgRevealDelay]="$index * 90" class="timeline-item">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <p class="experience-years">{{ experience.years }}</p>
+          <h3 class="experience-company">{{ experience.company }}</h3>
+          <p class="experience-role">{{ experience.role }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+<section id="work" class="border-y border-line bg-surface">
+  <div class="page-shell section-space">
+    <h2 rgReveal class="section-title inline-block">Selected work</h2>
+    <div class="heading-mark" aria-hidden="true"></div>
+
+    <div class="mt-12 divide-y divide-line border-y border-line">
+      @for (project of projects; track project.index) {
+        <article rgReveal [rgRevealDelay]="$index * 70" class="project-row" [class.project-open]="activeProject() === project.index">
+          <button type="button" class="project-button" (click)="toggleProject(project.index)"
+            [attr.aria-expanded]="activeProject() === project.index">
+            <span class="project-index">{{ project.index }}</span>
+            <span class="text-left">
+              <span class="block text-xl font-extrabold tracking-[-0.03em] sm:text-2xl">{{ project.title }}</span>
+              @if (project.image) {
+                <span class="mt-2 block font-mono text-[0.68rem] font-bold uppercase tracking-[0.14em] text-cobalt">Personal project</span>
+              }
+              <span class="mt-2 block text-sm text-muted sm:hidden">Tap to explore</span>
+            </span>
+            <span class="project-arrow" aria-hidden="true">↘</span>
+          </button>
+
+          <div class="project-details">
+            @if (project.image) {
+              <figure class="project-screenshot">
+                <img [src]="project.image" [alt]="project.title + ' interface screenshot'" width="1280" height="720">
+              </figure>
+            } @else {
+              <div class="diagram" [attr.data-visual]="project.visual" aria-hidden="true">
+                <span class="node node-a"></span><span class="node node-b"></span><span class="node node-c"></span>
+                <svg viewBox="0 0 300 160"><path d="M42 82C92 20 154 139 252 68"/><path d="M58 116C118 75 178 77 232 119"/></svg>
+              </div>
+            }
+            <div>
+              <p class="mono-label">The problem</p>
+              <p class="mt-3 leading-7 text-muted">{{ project.problem }}</p>
+            </div>
+            <div>
+              <p class="mono-label">What I did</p>
+              <p class="mt-3 leading-7 text-muted">{{ project.contribution }}</p>
+            </div>
+            <div>
+              <p class="mono-label text-cobalt">Tech</p>
+              <p class="mt-3 font-mono text-xs leading-6">{{ project.technologies.join(' · ') }}</p>
+              @if (project.url) {
+                <a class="project-live-link" [href]="project.url" target="_blank" rel="noopener noreferrer">
+                  View live project <span aria-hidden="true">↗</span>
+                </a>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

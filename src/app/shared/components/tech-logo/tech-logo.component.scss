@@ -1,0 +1,5 @@
+:host { @apply inline-flex shrink-0; }
+.logo-shell { @apply grid h-9 w-9 place-items-center rounded-xl border border-line bg-surface shadow-sm transition duration-300; }
+.logo-shell svg { @apply h-5 w-5; }
+.fallback-logo { @apply fill-none stroke-cobalt stroke-[1.8]; stroke-linecap: round; stroke-linejoin: round; }
+:host:hover .logo-shell { @apply -translate-y-1 border-cobalt/50 shadow-md; }

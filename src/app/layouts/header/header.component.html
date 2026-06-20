@@ -1,0 +1,48 @@
+<header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+  [class.header-scrolled]="scrolled()">
+  <nav class="page-shell flex h-[72px] items-center justify-between" aria-label="Main navigation">
+    <a href="#top" class="text-xl font-extrabold tracking-[-0.05em]" (click)="closeMenu()">
+      Rommy<span class="text-cobalt">.</span>
+    </a>
+
+    <div class="hidden items-center gap-8 md:flex">
+      <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#experience">Experience</a>
+      <a class="nav-link" href="#work">Work</a>
+      <a class="nav-link" href="#stack">Stack</a>
+      <button class="theme-button" type="button" (click)="themeService.toggle()"
+        [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+        @if (themeService.isDark()) {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+        }
+      </button>
+      <a class="say-hello" href="mailto:rommygautanto@gmail.com">Say hello</a>
+    </div>
+
+    <div class="flex items-center gap-2 md:hidden">
+      <button class="theme-button" type="button" (click)="themeService.toggle()"
+        [attr.aria-label]="themeService.isDark() ? 'Switch to light mode' : 'Switch to dark mode'">
+        @if (themeService.isDark()) {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"/></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/></svg>
+        }
+      </button>
+      <button class="menu-button" type="button" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()" aria-label="Toggle navigation">
+        <span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  @if (menuOpen()) {
+    <div class="mobile-menu md:hidden">
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#experience" (click)="closeMenu()">Experience</a>
+      <a href="#work" (click)="closeMenu()">Work</a>
+      <a href="#stack" (click)="closeMenu()">Stack</a>
+      <a href="mailto:rommygautanto@gmail.com" (click)="closeMenu()">Say hello ↗</a>
+    </div>
+  }
+</header>

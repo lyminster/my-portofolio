@@ -1,0 +1,5 @@
+h2 span { @apply relative text-[#79a3ff]; }
+h2 span::after { content:''; @apply absolute -bottom-2 left-0 h-1 w-full -rotate-1 rounded-full bg-[#79a3ff]; }
+.contact-link { @apply flex items-center justify-between border-b border-white/20 py-5 font-mono text-sm text-white/80 transition hover:border-[#79a3ff] hover:text-[#79a3ff]; }
+.contact-link b { @apply text-xl font-normal transition-transform; }
+.contact-link:hover b { transform: translate(3px,-3px); }

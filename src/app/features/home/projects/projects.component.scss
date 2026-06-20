@@ -1,0 +1,23 @@
+.heading-mark { @apply mt-3 h-1 w-44 -rotate-2 rounded-full bg-coral; }
+.project-row { @apply py-1; }
+.project-button { @apply grid w-full grid-cols-[auto_1fr_auto] items-center gap-5 py-7 text-left sm:gap-8; }
+.project-index { @apply font-mono text-2xl font-bold text-cobalt sm:text-3xl; }
+.project-arrow { @apply text-3xl text-cobalt transition-transform duration-300; }
+.project-open .project-arrow { transform: rotate(90deg); }
+.project-details { @apply grid max-h-0 grid-cols-1 gap-7 overflow-hidden opacity-0 transition-all duration-500 lg:grid-cols-[1.1fr_1fr_1fr_.65fr]; }
+.project-open .project-details { @apply max-h-[900px] pb-10 opacity-100; }
+.project-live-link { @apply mt-5 inline-flex items-center gap-2 border-b border-cobalt pb-1 font-mono text-xs font-bold text-cobalt transition hover:gap-3; }
+.project-screenshot { @apply m-0 min-h-40 overflow-hidden rounded-2xl border border-line bg-canvas shadow-[0_14px_35px_rgba(12,27,48,.12)]; }
+.project-screenshot img { @apply h-full min-h-40 w-full object-cover object-center transition-transform duration-700; }
+.project-row:hover .project-screenshot img { transform: scale(1.025); }
+.diagram { @apply relative min-h-40 overflow-hidden rounded-2xl border border-line bg-canvas; }
+.diagram svg { @apply absolute inset-0 h-full w-full fill-none stroke-cobalt/55 stroke-[1.5]; stroke-dasharray: 5 5; }
+.node { @apply absolute z-10 h-10 w-10 rounded-lg border-2 border-cobalt bg-surface shadow-md; }
+.node::after { content:'</>'; @apply grid h-full place-items-center font-mono text-[10px] font-bold text-cobalt; }
+.node-a { @apply left-[10%] top-[36%]; }
+.node-b { @apply left-[45%] top-[14%]; }
+.node-c { @apply bottom-[18%] right-[10%]; }
+.diagram[data-visual='banking'] .node-a::after { content:'$'; }
+.diagram[data-visual='clinic'] .node-a::after { content:'+'; }
+.diagram[data-visual='invoice'] .node-a::after { content:'#'; }
+.diagram[data-visual='mobile'] .node-a::after { content:'↗'; }
