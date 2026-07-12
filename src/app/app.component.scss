@@ -3,3 +3,9 @@
   min-height: 100vh;
   overflow: clip;
 }
+
+.scroll-progress {
+  @apply fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-cobalt;
+  transform: scaleX(0);
+  box-shadow: 0 0 16px rgb(var(--cobalt) / 0.45);
+}

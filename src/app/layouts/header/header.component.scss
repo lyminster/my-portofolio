@@ -7,6 +7,10 @@ header {
 
 .header-scrolled { @apply border-b border-line; }
 
+.skill-ticker { @apply ml-5 hidden h-8 min-w-[178px] items-center gap-2 border-l border-line pl-5 font-mono text-xs lg:flex; }
+.skill-prompt { @apply shrink-0 text-muted; }
+.skill-value { @apply inline-block whitespace-nowrap font-bold text-cobalt; will-change: transform, opacity; }
+
 .nav-link {
   @apply relative text-sm font-semibold text-muted transition-colors hover:text-ink;
   &::after {
@@ -23,3 +27,7 @@ header {
 .menu-button span { @apply block h-0.5 w-5 rounded-full bg-ink; }
 .mobile-menu { @apply border-t border-line bg-canvas px-5 py-5 shadow-xl; }
 .mobile-menu a { @apply block border-b border-line py-4 text-lg font-bold last:border-none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-value { will-change: auto; }
+}

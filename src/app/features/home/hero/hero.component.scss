@@ -5,10 +5,13 @@
 .primary-cta { @apply inline-flex items-center gap-3 rounded-lg bg-cobalt px-6 py-4 text-sm font-extrabold text-white shadow-[0_12px_30px_rgba(32,92,246,.22)] transition hover:-translate-y-1 hover:shadow-[0_18px_38px_rgba(32,92,246,.32)]; }
 .primary-cta svg,.text-link svg { @apply h-5 w-5 fill-none stroke-current stroke-2; stroke-linecap: round; stroke-linejoin: round; }
 .text-link { @apply inline-flex items-center gap-2 border-b-2 border-dotted border-cobalt pb-1 text-sm font-bold text-cobalt; }
-.portrait-wrap { @apply relative mx-auto w-full max-w-[620px] lg:ml-auto; }
-.portrait-frame { @apply relative aspect-[4/5] overflow-hidden rounded-[2.6rem] bg-surface shadow-[0_30px_70px_rgba(17,29,51,.16)]; transform: rotate(1.5deg); }
+.portrait-wrap { @apply relative mx-auto w-full max-w-[620px] lg:ml-auto; perspective: 1100px; }
+.portrait-ambient { @apply pointer-events-none absolute left-[8%] top-[12%] h-[72%] w-[84%] rounded-full bg-cobalt/20 blur-[70px]; }
+.portrait-frame { @apply relative aspect-[4/5] overflow-hidden rounded-[2.6rem] bg-surface shadow-[0_30px_70px_rgba(17,29,51,.16)]; transform: rotate(1.5deg); transform-style: preserve-3d; will-change: transform; }
 .portrait-frame::before { content:''; @apply pointer-events-none absolute inset-3 z-10 rounded-[2.1rem] border-2 border-cobalt; transform: rotate(-3deg); }
-.portrait-frame img { @apply h-full w-full object-cover object-center; }
+.portrait-frame img { @apply h-full w-full object-cover object-center; transform: translateZ(18px) scale(1.025); }
+.portrait-glare { @apply pointer-events-none absolute inset-0 z-20 opacity-0; background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,.38), rgba(255,255,255,.08) 22%, transparent 55%); mix-blend-mode: soft-light; transition: opacity .25s ease; }
+.portrait-frame:hover .portrait-glare { opacity: 1; }
 .location-note { @apply absolute -left-8 -top-7 z-20 rotate-[-7deg] font-mono text-sm font-bold text-cobalt sm:text-base; }
 .code-note { @apply absolute -bottom-8 -left-8 z-20 hidden rotate-[-2deg] rounded-lg border border-line bg-surface/95 p-4 font-mono text-xs leading-5 text-muted shadow-lg sm:flex sm:flex-col; }
 .code-note b { @apply font-medium text-cobalt; }
@@ -21,4 +24,9 @@
 @media (max-width: 640px) {
   .portrait-wrap { @apply w-[92%]; }
   .location-note { @apply -left-4; }
+}
+
+@media (prefers-reduced-motion: reduce), (hover: none) {
+  .portrait-frame { will-change: auto; }
+  .portrait-glare { display: none; }
 }

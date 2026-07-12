@@ -1,17 +1,17 @@
 <section id="top" class="page-shell relative flex min-h-screen items-center pb-16 pt-28 lg:pt-24">
   <div class="hero-grid w-full">
     <div class="relative z-10 max-w-[680px] self-center">
-      <h1 class="hero-title">
+      <h1 class="hero-title" data-motion-hero>
         Hi, I’m <span>Rommy.</span><br>
         I build software<br>
         that keeps complex<br>
         work moving.
       </h1>
-      <div class="title-underline" aria-hidden="true"></div>
-      <p class="mt-7 max-w-[560px] text-base font-medium leading-8 text-muted sm:text-lg">
+      <div class="title-underline" data-motion-hero aria-hidden="true"></div>
+      <p data-motion-hero class="mt-7 max-w-[560px] text-base font-medium leading-8 text-muted sm:text-lg">
         Senior Full-Stack Developer working across C#, Angular, banking systems, and the pipelines that ship them.
       </p>
-      <div class="mt-9 flex flex-wrap items-center gap-5">
+      <div data-motion-hero class="mt-9 flex flex-wrap items-center gap-5">
         <a class="primary-cta" href="#work">
           See what I’ve built
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -22,10 +22,12 @@
       </div>
     </div>
 
-    <div class="portrait-wrap">
+    <div class="portrait-wrap" data-motion-hero data-motion-parallax>
+      <div class="portrait-ambient" data-motion-ambient aria-hidden="true"></div>
       <div class="location-note" aria-hidden="true">Jakarta ↔ Malaysia</div>
-      <div class="portrait-frame">
+      <div class="portrait-frame" data-motion-tilt>
         <img src="assets/rommy-portrait.png" alt="Rommy Gautanto, Senior Full-Stack Developer" width="1024" height="1536">
+        <div class="portrait-glare" data-motion-glare aria-hidden="true"></div>
       </div>
       <div class="code-note" aria-hidden="true">
         <span>function solve(problem) &#123;</span>

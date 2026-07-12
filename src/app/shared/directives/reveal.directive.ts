@@ -1,4 +1,5 @@
 import { Directive, ElementRef, Input, OnDestroy, Renderer2, afterNextRender, inject } from '@angular/core';
+import { animate, inView } from 'motion';
 
 @Directive({
   selector: '[rgReveal]',
@@ -9,14 +10,16 @@ export class RevealDirective implements OnDestroy {
 
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
-  private observer?: IntersectionObserver;
+  private stopObserving?: () => void;
+  private animation?: ReturnType<typeof animate>;
 
   constructor() {
     afterNextRender(() => this.initialize());
   }
 
   ngOnDestroy(): void {
-    this.observer?.disconnect();
+    this.stopObserving?.();
+    this.animation?.stop();
   }
 
   private initialize(): void {
@@ -28,17 +31,26 @@ export class RevealDirective implements OnDestroy {
     }
 
     this.renderer.addClass(element, 'reveal');
-    this.renderer.setStyle(element, '--reveal-delay', `${this.rgRevealDelay}ms`);
-
-    this.observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        this.renderer.addClass(element, 'reveal-visible');
-        this.observer?.unobserve(element);
+    this.stopObserving = inView(
+      element,
+      () => {
+        this.animation = animate(
+          element,
+          {
+            opacity: [0, 1],
+            y: [34, 0],
+            scale: [0.985, 1],
+            filter: ['blur(7px)', 'blur(0px)']
+          },
+          {
+            duration: 0.72,
+            delay: this.rgRevealDelay / 1000,
+            ease: [0.22, 1, 0.36, 1]
+          }
+        );
+        this.animation.finished.then(() => this.renderer.addClass(element, 'reveal-visible'));
       },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      { amount: 0.12, margin: '0px 0px -8% 0px' }
     );
-
-    this.observer.observe(element);
   }
 }

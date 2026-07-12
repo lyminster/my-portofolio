@@ -16,6 +16,7 @@ Personal portfolio website for Rommy Gautanto, a Senior Full-Stack Developer wor
 - Angular 20 with standalone components and strict TypeScript
 - Angular Signals and RxJS
 - SCSS and Tailwind CSS
+- Motion.dev for scroll-linked animation, staggered entrances, and viewport reveals
 - Simple Icons for local SVG technology logos
 - Native Node.js production static server
 

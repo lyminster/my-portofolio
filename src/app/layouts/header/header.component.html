@@ -1,9 +1,15 @@
 <header class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
   [class.header-scrolled]="scrolled()">
   <nav class="page-shell flex h-[72px] items-center justify-between" aria-label="Main navigation">
-    <a href="#top" class="text-xl font-extrabold tracking-[-0.05em]" (click)="closeMenu()">
-      Rommy<span class="text-cobalt">.</span>
-    </a>
+    <div class="flex min-w-0 items-center">
+      <a href="#top" class="shrink-0 text-xl font-extrabold tracking-[-0.05em]" (click)="closeMenu()">
+        Rommy<span class="text-cobalt">.</span>
+      </a>
+      <div class="skill-ticker" aria-label="Core expertise">
+        <span class="skill-prompt" aria-hidden="true">I do</span>
+        <span class="skill-value" data-rotating-skill>{{ activeSkill() }}</span>
+      </div>
+    </div>
 
     <div class="hidden items-center gap-8 md:flex">
       <a class="nav-link" href="#about">About</a>
