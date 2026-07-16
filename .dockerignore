@@ -1,0 +1,9 @@
+.angular
+.git
+.agents
+dist
+node_modules
+output
+tmp
+*.log
+server.mjs

@@ -18,7 +18,7 @@ Personal portfolio website for Rommy Gautanto, a Senior Full-Stack Developer wor
 - SCSS and Tailwind CSS
 - Motion.dev for scroll-linked animation, staggered entrances, and viewport reveals
 - Simple Icons for local SVG technology logos
-- Native Node.js production static server
+- Lightweight Caddy Alpine production runtime
 
 ## Requirements
 
@@ -56,24 +56,26 @@ Build the optimized Angular application:
 pnpm run build
 ```
 
-Serve the production build locally:
+Serve the production build locally with the small native Node preview server:
 
 ```bash
 pnpm start
 ```
 
-The production server reads `PORT` and `HOST` from the environment. Defaults are `8080` and `0.0.0.0`.
+The local preview server reads `PORT` and `HOST` from the environment. Defaults are `8080` and `0.0.0.0`.
 
 ## Deploy to Railway
 
-The repository includes `railway.json`. Railway will:
+The repository includes a multi-stage `Dockerfile`, `Caddyfile`, and `railway.json`. Railway will:
 
-1. Install packages using the lockfile.
-2. Run `pnpm run build`.
-3. Start the production server with `pnpm start`.
-4. Check `/` as the deployment health endpoint.
+1. Build Angular using Node and the pnpm lockfile.
+2. Copy only the generated static files into a small Caddy Alpine image.
+3. Serve compressed static assets without Node or `node_modules` in production.
+4. Check `/health` as the deployment health endpoint.
 
-No custom Railway build or start command is required. If commands were previously configured in the Railway dashboard, remove them so `railway.json` remains the source of truth.
+No custom Railway build or start command is required. If commands were previously configured in the Railway dashboard, remove them so the Dockerfile and `railway.json` remain the source of truth.
+
+For a low-traffic portfolio, also enable **Settings → Deploy → Serverless** in Railway. The service can sleep after inactivity and wake on the next visit, trading a small cold-start delay for lower compute usage.
 
 ### Fix for `packages field missing or empty`
 
@@ -97,8 +99,10 @@ src/app/
 `-- shared/        # Reusable components and directives
 
 public/assets/     # Portrait, CV, and project screenshots
-server.mjs         # Production static server with SPA fallback
+server.mjs         # Small local production-build preview server
 railway.json       # Railway build and deploy configuration
+Dockerfile         # Multi-stage Angular build and minimal Caddy runtime
+Caddyfile          # Compression, caching, SPA fallback, and health check
 ```
 
 ## Available Commands
